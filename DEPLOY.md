@@ -154,3 +154,17 @@ npx wrangler d1 execute milk-frog-jump --local --file=db/schema.sql
 - 线上环境：`npx wrangler deploy`
 - 线上版本：`651d89e1-3b17-4f86-8df0-98eb6ab3aa62`
 - 线上验证：`https://milkyfrog.vip/milk-frog-jump`、`/articles`、`/articles/milk-frog-jump-entry`、`/images/projects/jump/wclogo.png`、`/sitemap.xml`、`/api/leaderboard` 均返回 200；文章列表和站点地图已包含新文章。
+
+### 2026-12-04：首页入口与 HTML 缓存修正
+
+- 测试环境：`npx wrangler deploy --env staging`，版本 `83d7b595-ffeb-403f-9c3c-15dbb89b6582`
+- 线上环境：`npx wrangler deploy`，版本 `a92cbcfa-9883-424a-8cc5-23290ee85732`
+- 修正：首页显示“奶蛙跳跳跳”作品卡片，首屏增加“快捷入口文章”按钮；HTML 缓存改为 `max-age=0, must-revalidate`。
+- 验证：测试与线上首页均包含作品卡片和文章入口，不再包含隐藏卡片标记；首页、文章页返回 200。
+
+### 2026-12-04：跳跳跳短链接展示修正
+
+- 测试环境：`npx wrangler deploy --env staging`，版本 `e9242de9-844b-47d4-91ac-2e06349c2ea7`
+- 线上环境：`npx wrangler deploy`，版本 `02bf97cb-e1d4-458e-b26f-c65a62eb34e5`
+- 修正：作品页和入口文章统一展示、复制 `#小程序://奶蛙跳跳/dP2HN1gS4cVIYpu`。
+- 验证：测试与线上作品页均有“微信小程序短链接”及完整短链接，不再显示“微信搜索名称”；入口文章同步更新并返回 200。
