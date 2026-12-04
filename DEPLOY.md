@@ -143,3 +143,14 @@ npx wrangler d1 execute milk-frog-jump --local --file=db/schema.sql
 3. 微信后台加 request 合法域名
 4. 开发者工具上传体验版验证 trial 环境
 5. 审核通过后发布正式版
+
+## 十一、发布记录
+
+### 2026-12-04：奶蛙跳跳跳快捷入口
+
+- 测试环境：`npx wrangler deploy --env staging`
+- 测试版本：`d23676f1-fc5e-4604-b2e2-8846ff49aa8f`
+- 测试验证：`https://dev.milkyfrog.vip/milk-frog-jump`、`/articles/milk-frog-jump-entry`、`/images/projects/jump/wclogo.png`、`/api/leaderboard` 均返回 200；作品页包含微信文章快捷入口和小程序码。
+- 线上环境：`npx wrangler deploy`
+- 线上版本：`651d89e1-3b17-4f86-8df0-98eb6ab3aa62`
+- 线上验证：`https://milkyfrog.vip/milk-frog-jump`、`/articles`、`/articles/milk-frog-jump-entry`、`/images/projects/jump/wclogo.png`、`/sitemap.xml`、`/api/leaderboard` 均返回 200；文章列表和站点地图已包含新文章。
