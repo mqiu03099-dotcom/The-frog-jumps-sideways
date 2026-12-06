@@ -99,12 +99,6 @@ async function readToken(token, secret) {
   }
 }
 
-const readBearerToken = (request) => {
-  const header = request.headers.get("authorization") || "";
-
-  return header.startsWith("Bearer ") ? header.slice(7) : "";
-};
-
 async function readJsonBody(request) {
   try {
     const body = await request.json();
@@ -115,8 +109,17 @@ async function readJsonBody(request) {
   }
 }
 
-const readOpenid = (request, env) =>
-  readToken(readBearerToken(request), env.TOKEN_SECRET);
+async function readAuth(request, env) {
+  const authorization = request.headers.get("authorization") || "";
+  const token = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
+
+  return {
+    hasAuthorization: Boolean(authorization),
+    openid: await readToken(token, env.TOKEN_SECRET),
+  };
+}
+
+const readOpenid = async (request, env) => (await readAuth(request, env)).openid;
 
 async function handleLogin(request, env) {
   const { code } = await readJsonBody(request);
@@ -231,7 +234,11 @@ async function readMyRank(openid, env) {
 }
 
 async function handleLeaderboard(request, env) {
-  const openid = await readOpenid(request, env);
+  const { hasAuthorization, openid } = await readAuth(request, env);
+
+  if (hasAuthorization && !openid) {
+    return json({ error: "未登录" }, 401);
+  }
 
   // 榜单只读 6 行，走 players_rank 覆盖索引
   const results = (
