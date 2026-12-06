@@ -50,6 +50,9 @@
 /terms
   Cache-Control: public, max-age=0, must-revalidate
 
+/milk-frog-accounting
+  Cache-Control: public, max-age=0, must-revalidate
+
 /toilet-guide
   Cache-Control: public, max-age=0, must-revalidate
 
